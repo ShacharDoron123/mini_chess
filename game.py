@@ -13,6 +13,8 @@ class Game:
         """Create a board and two players.
 
         player1_type, player2_type: HumanPlayer or RandomPlayer (the class itself).
+        gamma: the factor that makes the score smaller for every move back from the end of the game.
+        win_score, loose_score, tie_score: the final score when white wins, when black wins and in a tie.
         show_board: True to print the board and the result during the game, and False to play silently
         (the Tournament uses False, because it plays many games).
         Player 1 plays white and starts, and player 2 plays black.
@@ -79,6 +81,15 @@ class Game:
             return WHITE, self.game_history
 
     def update_scores(self):
+        """Give a score to every board in the game history, according to the result of the game.
+
+        The last board gets the final score: win_score if white won, loose_score if black won, or tie_score
+        if both kings are still alive. Going backwards, every earlier board gets the score of the board after
+        it multiplied by gamma, so boards that are closer to the end get a stronger score.
+        A high score is good for white. If show_board is True, the history is printed.
+
+        Used by play_game.
+        """
         if self.board.is_king_alive(WHITE) and self.board.is_king_alive(BLACK):
             score = self.tie_score
         elif self.board.is_king_alive(WHITE):

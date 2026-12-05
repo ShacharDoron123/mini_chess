@@ -72,3 +72,48 @@ class RandomPlayer(Player):
         from_pos, to_pos = move
 
         return from_pos, to_pos
+
+class SmartAgent(Player):
+
+    def __init__(self, color, board, scoreboards):
+        super().__init__(color,board)
+        self.scoreboards = scoreboards
+
+    def smart_decision(self, legal_moves):
+        best_score = -1.0
+        best_move = random.choice(legal_moves)
+
+        if self.color == WHITE:
+            direction = 1
+        else:
+            direction = -1
+
+        for [from_row,from_col], [to_row,to_col] in legal_moves:
+
+            from_index = from_row * BOARD_ROWS + from_col
+            to_index = to_row * BOARD_ROWS + to_col
+            cur = list(self.board.get_str())
+            cur[to_index] = str(cur[from_index])
+            cur[from_index] = "."
+
+            scoreboards_key = "".join(cur)
+
+            if scoreboards_key in self.scoreboards:
+                score = self.scoreboards[scoreboards_key][0] * direction
+                if score > best_score:
+                    best_move = [[from_row, from_col],[to_row,to_col]]
+                    best_score = score
+        return best_move
+
+    def get_player_move(self, legal_moves):
+        num = random.random()
+        if num < 0.3:
+            move = random.choice(legal_moves)
+            from_pos, to_pos = move
+        else:
+            from_pos, to_pos = self.smart_decision(legal_moves)
+
+        return from_pos, to_pos
+
+
+

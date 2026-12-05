@@ -37,7 +37,7 @@ class Tournament:
         matching counter. At the end, print_results prints the summary.
         """
         for i in range(self.num_games):
-            game = Game(self.player1_type, self.player2_type, 0.9, 1, -1, 0, self.show_board)
+            game = Game(self.player1_type, self.player2_type, 0.9, 1, -1, 0.5, self.show_board)
             result, game_history = game.play_game()
             if result == WHITE:
                 self.white_wins += 1
@@ -50,6 +50,12 @@ class Tournament:
         self.print_results()
 
     def load_scoreboards(self, json_file_name):
+        """Load the dictionary of board scores from a json file.
+
+        json_file_name: the name of the file.
+        If the file does not exist, an empty dictionary is created.
+        Returns the dictionary: the key is the board as a string, the value is [average score, number of times].
+        """
         if os.path.exists(json_file_name):
             with open(json_file_name, 'r') as file:
                 self.scoreboards = json.load(file)
@@ -58,6 +64,12 @@ class Tournament:
         return self.scoreboards
 
     def update_scoreboards(self, game_history):
+        """Add the boards of one game to the dictionary.
+
+        game_history: a list of [board string, score].
+        A new board is saved with its score and a count of 1. For a board that already exists, the average
+        score is updated (cumulative average) and the count grows by 1.
+        """
         for board_str, score in game_history:
             if board_str not in self.scoreboards:
                 self.scoreboards[board_str] = [score, 1]
@@ -66,6 +78,10 @@ class Tournament:
                 self.scoreboards[board_str] = [((old_score * num) + score) / (num + 1), num + 1]
 
     def save_scoreboards(self):
+        """Save the dictionary of board scores to data.json.
+
+        Called once, after all the games of the tournament.
+        """
         with open("data.json", 'w') as file:
             json.dump(self.scoreboards, file)
 

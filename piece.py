@@ -54,6 +54,7 @@ class Pawn(Piece):
     """
 
     def __init__(self, piece_type, color, board):
+        """Create the piece by passing its letter, color and board to Piece."""
         super().__init__(piece_type, color, board)
 
     def is_move_valid(self, from_pos, to_pos):
@@ -109,6 +110,7 @@ class Knight(Piece):
     """A knight: jumps in an L shape and can jump over other pieces."""
 
     def __init__(self, piece_type, color, board):
+        """Create the piece by passing its letter, color and board to Piece."""
         super().__init__(piece_type, color, board)
 
     def is_move_valid(self, from_pos, to_pos):
@@ -141,6 +143,7 @@ class Bishop(Piece):
     """A bishop: moves diagonally."""
 
     def __init__(self, piece_type, color, board):
+        """Create the piece by passing its letter, color and board to Piece."""
         super().__init__(piece_type, color, board)
 
     def is_move_valid(self, from_pos, to_pos):
@@ -180,6 +183,7 @@ class Rook(Piece):
     """A rook: moves in a straight line (a row or a column)."""
 
     def __init__(self, piece_type, color, board):
+        """Create the piece by passing its letter, color and board to Piece."""
         super().__init__(piece_type, color, board)
 
     def is_move_valid(self, from_pos, to_pos):
@@ -212,6 +216,7 @@ class Queen(Piece):
     """A queen: moves like a rook and like a bishop."""
 
     def __init__(self, piece_type, color, board):
+        """Create the piece by passing its letter, color and board to Piece."""
         super().__init__(piece_type, color, board)
 
     def is_move_valid(self, from_pos, to_pos):
@@ -237,6 +242,7 @@ class King(Piece):
     """A king: moves one step in any direction."""
 
     def __init__(self, piece_type, color, board):
+        """Create the piece by passing its letter, color and board to Piece."""
         super().__init__(piece_type, color, board)
 
     def is_move_valid(self, from_pos, to_pos):

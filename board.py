@@ -29,15 +29,19 @@ class Board:
 
         The Game calls it after every move (only if show_board is True), so that the user can follow the game.
         """
-        print(" "+" ---"*BOARD_COLS)
-        for row in range(BOARD_ROWS):
-            print(" | ", end="")
-            for col in range(BOARD_COLS):
-                print(self.game_board[row,col], end="")
-                print(" | ", end="")
-            print()
-
-        print(" "+" ---"*BOARD_COLS)
+        print("      ", end="")  # 6 spaces, up to the first square
+        for num in range(BOARD_COLS):
+            print(str(num) + "   ", end="")  # the number and 3 spaces
+        print()
+        print("    " + " ---" * BOARD_COLS)
+        for row in range(BOARD_ROWS):  # go over the rows
+            print(" "+str(row)+" ",end="")
+            print(" | ", end="")  # left border of the row (end="" stays on the same line)
+            for col in range(BOARD_COLS):  # go over the squares in the row
+                print(self.game_board[row,col], end="")  # the piece in the square
+                print(" | ", end="")  # border after the square
+            print()  # move to the next line
+        print("    " + " ---" * BOARD_COLS)
 
     def is_empty(self,pos):
         """Check if a square is empty.
