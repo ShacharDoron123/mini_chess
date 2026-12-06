@@ -37,7 +37,7 @@ class Tournament:
         matching counter. At the end, print_results prints the summary.
         """
         for i in range(self.num_games):
-            game = Game(self.player1_type, self.player2_type, 0.9, 1, -1, 0.5, self.show_board)
+            game = Game(self.player1_type, self.player2_type, 0.9, 1, -1, 0.5, self.scoreboards, self.show_board)
             result, game_history = game.play_game()
             if result == WHITE:
                 self.white_wins += 1

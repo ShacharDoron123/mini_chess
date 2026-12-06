@@ -1,5 +1,5 @@
 from board import Board
-from player import HumanPlayer, RandomPlayer
+from player import HumanPlayer, RandomPlayer, SmartAgent
 from constants import *
 
 
@@ -9,7 +9,7 @@ class Game:
     Game creates the board and the two players, manages the turns, and decides when the game is over.
     """
 
-    def __init__(self, player1_type, player2_type, gamma, win_score, loose_score, tie_score, show_board):
+    def __init__(self, player1_type, player2_type, gamma, win_score, loose_score, tie_score, scoreboards, show_board):
         """Create a board and two players.
 
         player1_type, player2_type: HumanPlayer or RandomPlayer (the class itself).
@@ -26,16 +26,10 @@ class Game:
         self.tie_score = tie_score
         self.show_board = show_board
         self.game_history = []
+        self.scoreboards = scoreboards
 
-        if player1_type == HumanPlayer:
-            self.player1 = HumanPlayer(WHITE, self.board)
-        else:
-            self.player1 = RandomPlayer(WHITE, self.board)
-
-        if player2_type == HumanPlayer:
-            self.player2 = HumanPlayer(BLACK, self.board)
-        else:
-            self.player2 = RandomPlayer(BLACK, self.board)
+        self.player1 = self.create_player(player1_type,WHITE)
+        self.player2 = self.create_player(player2_type,BLACK)
 
         self.current_player = self.player1
 
@@ -103,3 +97,18 @@ class Game:
             self.game_history[i][1] = self.game_history[i + 1][1] * self.gamma
         if self.show_board:
             print(self.game_history)
+
+    def create_player(self, player_type, color):
+        """Create a player of the given type.
+
+        player_type: HumanPlayer, RandomPlayer or SmartAgent (the class itself).
+        color: WHITE or BLACK.
+        The SmartAgent also gets the dictionary of board scores. Any other type becomes a RandomPlayer.
+        Returns the new player.
+        """
+        if player_type == HumanPlayer:
+            return HumanPlayer(color, self.board)
+        elif player_type == SmartAgent:
+            return SmartAgent(color, self.board, self.scoreboards)
+        else:
+            return RandomPlayer(color, self.board)

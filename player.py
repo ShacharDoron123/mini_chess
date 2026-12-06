@@ -93,7 +93,12 @@ class SmartAgent(Player):
             from_index = from_row * BOARD_ROWS + from_col
             to_index = to_row * BOARD_ROWS + to_col
             cur = list(self.board.get_str())
-            cur[to_index] = str(cur[from_index])
+            if (to_row == 0 or to_row == BOARD_ROWS-1) and self.board.game_board[from_row,from_col] == WHITE_PAWN:
+                cur[to_index] = WHITE_QUEEN
+            elif (to_row == 0 or to_row == BOARD_ROWS-1) and self.board.game_board[from_row,from_col] == BLACK_PAWN:
+                cur[to_index] = BLACK_QUEEN
+            else:
+                cur[to_index] = str(cur[from_index])
             cur[from_index] = "."
 
             scoreboards_key = "".join(cur)
