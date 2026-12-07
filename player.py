@@ -74,12 +74,24 @@ class RandomPlayer(Player):
         return from_pos, to_pos
 
 class SmartAgent(Player):
+    """A computer player that chooses moves according to the dictionary of board scores."""
 
     def __init__(self, color, board, scoreboards):
+        """Save the color, the board and the dictionary of board scores.
+
+        scoreboards: the key is a board as a string, the value is [average score, number of times].
+        """
         super().__init__(color,board)
         self.scoreboards = scoreboards
 
     def smart_decision(self, legal_moves):
+        """Choose the legal move that leads to the board with the best score.
+
+        For every move the string of the board after the move is built (a pawn that reaches the last row
+        becomes a queen) and looked up in the dictionary. A high score is good for white, so black
+        multiplies the score by -1. If none of the boards is in the dictionary, a random move is returned.
+        Returns the move as [from_pos, to_pos].
+        """
         best_score = -1.0
         best_move = random.choice(legal_moves)
 
@@ -111,6 +123,12 @@ class SmartAgent(Player):
         return best_move
 
     def get_player_move(self, legal_moves):
+        """Choose a move: usually the smart one, and sometimes a random one.
+
+        In 30% of the turns a random legal move is chosen (exploration), and otherwise smart_decision
+        is used (exploitation). The random moves also stop two agents from repeating the same moves.
+        Returns from_pos and to_pos.
+        """
         num = random.random()
         if num < 0.3:
             move = random.choice(legal_moves)

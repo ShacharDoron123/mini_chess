@@ -12,9 +12,10 @@ class Game:
     def __init__(self, player1_type, player2_type, gamma, win_score, loose_score, tie_score, scoreboards, show_board):
         """Create a board and two players.
 
-        player1_type, player2_type: HumanPlayer or RandomPlayer (the class itself).
+        player1_type, player2_type: HumanPlayer, RandomPlayer or SmartAgent (the class itself).
         gamma: the factor that makes the score smaller for every move back from the end of the game.
         win_score, loose_score, tie_score: the final score when white wins, when black wins and in a tie.
+        scoreboards: the dictionary of board scores, used only by a SmartAgent.
         show_board: True to print the board and the result during the game, and False to play silently
         (the Tournament uses False, because it plays many games).
         Player 1 plays white and starts, and player 2 plays black.
@@ -38,12 +39,13 @@ class Game:
 
         In every turn the legal moves of the current player are calculated once. If there are none, the game
         ends in a tie. Otherwise, the current player chooses a move from them, the board performs it, and the
-        turn passes to the other player. The game also ends when a king is captured.
+        turn passes to the other player. The game also ends when a king is captured, and it ends in a tie
+        after MAX_MOVES moves, so that two players cannot repeat the same moves forever.
         If show_board is True, the board and the result are printed.
         Returns WHITE or BLACK (the winner), or TIE.
         """
         self.game_history = []
-        while self.board.is_king_alive(WHITE) and self.board.is_king_alive(BLACK):
+        while self.board.is_king_alive(WHITE) and self.board.is_king_alive(BLACK) and len(self.game_history) < MAX_MOVES:
             if self.show_board:
                 self.board.print_board()
             legal_moves = self.board.get_legal_moves(self.current_player.color)
@@ -60,6 +62,14 @@ class Game:
                 self.current_player = self.player2
             else:
                 self.current_player = self.player1
+
+        if self.board.is_king_alive(WHITE) and self.board.is_king_alive(BLACK):
+            if self.show_board:
+                self.board.print_board()
+                print("It's a tie! Max moves reached")
+            self.update_scores()
+            return TIE, self.game_history
+
 
         if not self.board.is_king_alive(WHITE):
             if self.show_board:

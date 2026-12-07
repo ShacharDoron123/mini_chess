@@ -23,3 +23,5 @@ BLACK = "black"
 HUMAN = "human"
 RANDOM = "random"
 TIE = "tie"
+
+MAX_MOVES = 500

@@ -14,7 +14,7 @@ class Tournament:
     def __init__(self, player1_type, player2_type, num_games, show_board=True):
         """Save the player types, the number of games and whether to print the games.
 
-        player1_type, player2_type: HumanPlayer or RandomPlayer (the class itself).
+        player1_type, player2_type: HumanPlayer, RandomPlayer or SmartAgent (the class itself).
         Player 1 always plays white and player 2 plays black.
         num_games: how many games to play.
         show_board: True to print every game, and False to play silently (better for many games).
