@@ -1,5 +1,6 @@
 import json
 import os
+import time
 
 from constants import *
 from game import Game
@@ -53,13 +54,19 @@ class Tournament:
         """Load the dictionary of board scores from a json file.
 
         json_file_name: the name of the file.
-        If the file does not exist, an empty dictionary is created.
+        If the file does not exist, an empty dictionary is created. Messages with the size of the file,
+        the number of boards and the time it took are printed, because loading a big file takes a while.
         Returns the dictionary: the key is the board as a string, the value is [average score, number of times].
         """
         if os.path.exists(json_file_name):
+            print(f"Loading {json_file_name}, it can take about a minute...")
+            start_time = time.time()
             with open(json_file_name, 'r') as file:
                 self.scoreboards = json.load(file)
+            load_time = time.time() - start_time
+            print(f"Loaded {len(self.scoreboards):,} boards in {load_time:.0f} seconds")
         else:
+            print(f"{json_file_name} was not found, starting with an empty dictionary")
             self.scoreboards = {}
         return self.scoreboards
 

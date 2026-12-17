@@ -120,6 +120,11 @@ class SmartAgent(Player):
                 if score > best_score:
                     best_move = [[from_row, from_col],[to_row,to_col]]
                     best_score = score
+            else:
+                score = 0
+                if score > best_score:
+                    best_move = [[from_row, from_col],[to_row,to_col]]
+                    best_score = score
         return best_move
 
     def get_player_move(self, legal_moves):
